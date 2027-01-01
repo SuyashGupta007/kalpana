@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+:root {
+  --nf-bg: #000000;
+  --nf-surface: #141414;
+  --nf-surface-elevated: #181818;
+  --nf-surface-card: #232323;
+  --nf-surface-hover: #2f2f2f;
+  --nf-footer: #161616;
+  --nf-red: #e50914;
+  --nf-red-hover: #c11119;
+  --nf-red-active: #99161d;
+  --nf-text: #ffffff;
+  --nf-text-secondary: #b3b3b3;
+  --nf-text-muted: #808080;
+  --nf-green: #46d369;
+  --nf-border: rgba(255, 255, 255, 0.16);
+  --nf-border-subtle: rgba(255, 255, 255, 0.08);
+  --nf-input-bg: rgba(22, 22, 22, 0.7);
+  --nf-input-border: rgba(128, 128, 128, 0.7);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: #000000;
+  color: #ffffff;
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a3a3a;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555555;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Netflix curved hero divider from netflix.com/in/ */
+.nf-curve-container {
+  position: relative;
+  height: 100px;
+  overflow: hidden;
+  z-index: 2;
+  margin-top: -40px;
+}
+
+.nf-curve-arc {
+  box-sizing: border-box;
+  position: absolute;
+  height: 100%;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  display: flex;
+  align-items: center;
+  border: solid 0.25rem transparent;
+  border-top-left-radius: 50% 100%;
+  border-top-right-radius: 50% 100%;
+  border-bottom: none;
+  background: radial-gradient(
+      50% 500% at 50% -420%,
+      rgba(64, 97, 231, 0.4) 80%,
+      rgba(0, 0, 0, 0.1) 100%
+    ),
+    #000000;
+  background-clip: padding-box;
+}
+
+.nf-curve-arc::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  margin-top: -0.25rem;
+  border-radius: inherit;
+  background: linear-gradient(
+    to right,
+    rgba(33, 13, 22, 1) 16%,
+    rgba(184, 40, 105, 1),
+    rgba(229, 9, 20, 1),
+    rgba(184, 40, 105, 1),
+    rgba(33, 13, 22, 1) 84%
+  );
+}
+
+/* Netflix "More reasons to join" card gradient */
+.nf-reason-card {
+  background: linear-gradient(149deg, #192247 0%, #210e17 99.08%);
+  border-radius: 1rem;
+}
+
+/* Top 10 outlined numerals */
+.nf-rank-number {
+  font-weight: 900;
+  line-height: 0.78;
+  color: #000000;
+  -webkit-text-stroke: 3px rgba(255, 255, 255, 0.72);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+  user-select: none;
+}
+
+.nf-rank-number-row {
+  font-weight: 900;
+  line-height: 0.75;
+  color: #000000;
+  -webkit-text-stroke: 4px #595959;
+  user-select: none;
+}
+
+/* Login burgundy radial background */
+.nf-auth-bg {
+  background:
+    radial-gradient(ellipse 85% 55% at 50% 0%, rgba(128, 12, 22, 0.42) 0%, rgba(28, 8, 14, 0.35) 45%, rgba(0, 0, 0, 0.98) 100%),
+    #000000;
+}
+
+/* Floating label input */
+.nf-floating-input:focus ~ .nf-floating-label,
+.nf-floating-input:not(:placeholder-shown) ~ .nf-floating-label {
+  transform: translateY(-0.55rem) scale(0.76);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Cinematic Ken Burns motion for photo stories */
+@keyframes kenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurns 18s ease-in-out infinite;
+}
+
+/* Loading ring spinner (signature red) */
+@keyframes nfSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.nf-spinner {
+  border-radius: 50%;
+  border: 3px solid rgba(229, 9, 20, 0.2);
+  border-top-color: #e50914;
+  animation: nfSpin 0.8s linear infinite;
+}
+
+/* Poster collage animation on landing page */
+@keyframes subtleDrift {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-subtle-drift {
+  animation: subtleDrift 22s ease-in-out infinite;
+}
+
+/* Shimmer skeleton */
+@keyframes shimmer {
+  0% {
+    background-position: -600px 0;
+  }
+  100% {
+    background-position: 600px 0;
+  }
+}
+
+.nf-skeleton {
+  background: linear-gradient(90deg, #1a1a1a 0%, #2a2a2a 50%, #1a1a1a 100%);
+  background-size: 600px 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+/* Focus visibility for keyboard navigation */
+:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+button, a, [role="button"] {
+  cursor: pointer;
+}
